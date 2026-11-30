@@ -2,7 +2,7 @@
 title: How to revise for exams with a timer
 description: Revise in timed blocks of 25 to 50 minutes, one topic per block, with practice questions inside. A plan for the weeks before an exam and the final week.
 published: 2026-10-30
-updated: 2026-11-04
+updated: 2026-11-30
 keywords: revision timer, how to revise with a timer, revise for exams, timed revision, exam revision timetable
 ---
 
@@ -101,6 +101,8 @@ A phone timer works, but the phone is also the main source of distraction. Keep 
 Try 10 to 15 minutes if starting is hard, and 40 to 50 minutes for essays or long problems. Keep the breaks at any length.
 
 Reading a textbook rather than testing yourself? See [the best focus timer settings for reading](/guides/focus-timer-settings-for-reading/).
+
+If you take notes as you go, [how to take notes while studying without losing focus](/guides/note-taking-while-studying/) shows a read, close, write loop that fits inside a timed block.
 
 ## In short
 

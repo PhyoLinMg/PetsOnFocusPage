@@ -57,5 +57,5 @@ Format: `- [ ] <working title> — <main search phrase>`. Done: `- [x] <title> �
 - [x] How to write a to-do list you can actually finish — daily to-do list that works (2026-11-23, daily-to-do-list-that-works)
 - [x] How to do a weekly review in 20 minutes — weekly review (2026-11-24, weekly-review-in-20-minutes)
 - [x] How to decide what to work on first: a simple way to prioritise — how to prioritise tasks (2026-11-25, how-to-prioritise-tasks)
-- [ ] How to take notes while studying without losing focus — note taking while studying
+- [x] How to take notes while studying without losing focus — note taking while studying (2026-11-30, note-taking-while-studying)
 - [ ] How to deal with an overloaded to-do list: a reset — overwhelmed by too many tasks

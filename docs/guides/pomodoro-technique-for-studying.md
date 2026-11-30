@@ -2,7 +2,7 @@
 title: How to use the Pomodoro technique for studying
 description: Study in 25-minute blocks with short breaks between them. How the Pomodoro technique works, how to set it up for revision, and what to do when it doesn't fit.
 published: 2026-10-19
-updated: 2026-10-30
+updated: 2026-11-30
 keywords: Pomodoro technique for studying, Pomodoro study method, how to study with Pomodoro, Pomodoro timer, study timer
 ---
 
@@ -135,6 +135,8 @@ Four to eight Pomodoros a day is plenty for most students, which is about two to
 ### Can I change the 25-minute length?
 
 Yes. Try 10 to 15 minutes if starting is hard, or 40 to 50 minutes for work that needs a long run-up, such as essays or maths. Keep the breaks whatever length you choose.
+
+If you take notes as you go, [how to take notes while studying without losing focus](/guides/note-taking-while-studying/) shows a read, close, write loop that fits inside a timed block.
 
 ## In short
 
