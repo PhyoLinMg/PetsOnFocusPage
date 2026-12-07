@@ -2,6 +2,7 @@
 title: How to prioritise tasks: decide what to do first
 description: To decide what to work on first, ask what is due soonest, what matters most and what you keep avoiding. Here is a five-minute method and when to use it.
 published: 2026-11-25
+updated: 2026-12-07
 keywords: how to prioritise tasks, how to prioritize tasks, what to work on first, Eisenhower matrix, eat the frog, task prioritisation
 ---
 
@@ -25,7 +26,7 @@ Use this when you plan your day, ideally the evening before. Set a five-minute t
 4. **Mark the one you are avoiding.** There is usually one. Naming it takes away some of its power.
 5. **Pick your first task.** Choose the one with the most marks. Write it at the top, as a specific action ([how to write a to-do list you can actually finish](/guides/daily-to-do-list-that-works/) shows how), and put the rest below in order.
 
-You do not need a perfect ranking of everything. You need a clear number one, and a rough number two and three.
+If the list is so long that even this feels like too much, [reset an overloaded to-do list](/guides/overloaded-to-do-list-reset/) first. You do not need a perfect ranking of everything. You need a clear number one, and a rough number two and three.
 
 <!-- cta -->
 

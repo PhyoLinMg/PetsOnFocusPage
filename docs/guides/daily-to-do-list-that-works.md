@@ -2,7 +2,7 @@
 title: How to write a to-do list you can actually finish
 description: A to-do list works when it is short, specific and sized to your day. Here is a five-step way to write one, plus what to do with the tasks you don't finish.
 published: 2026-11-23
-updated: 2026-11-25
+updated: 2026-12-07
 keywords: daily to-do list that works, how to write a to-do list, to-do list you can finish, daily to-do list, to-do list tips
 ---
 
@@ -21,7 +21,7 @@ Common causes:
 - **Mixed sizes.** A five-minute email sits beside a three-hour report, and the list hides which is which.
 - **No time attached.** Nothing says when a task will happen, so it floats from day to day.
 
-A list that is never finished teaches you to ignore it. A smaller list you do finish teaches you to trust it.
+If yours has already grown out of control, try [an overloaded to-do list reset](/guides/overloaded-to-do-list-reset/). A list that is never finished teaches you to ignore it. A smaller list you do finish teaches you to trust it.
 
 ## How do you write a to-do list you can finish? Five steps
 
