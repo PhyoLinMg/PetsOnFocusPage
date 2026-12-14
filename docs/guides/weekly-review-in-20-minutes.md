@@ -2,7 +2,7 @@
 title: How to do a weekly review in 20 minutes
 description: A weekly review is a 20-minute check of last week and a plan for next. Here are four steps, a timed schedule and a template you can reuse every week.
 published: 2026-11-24
-updated: 2026-11-25
+updated: 2026-12-14
 keywords: weekly review, how to do a weekly review, weekly review template, weekly review in 20 minutes, weekly planning
 ---
 
@@ -104,6 +104,8 @@ The usual mistakes are doing the work during the review, leaving maybes undecide
 - **Too many priorities.** More than three and none of them is a priority.
 - **Skipping after a bad week.** A rough week is when you most need a short, kind review. Do the three-line version.
 - **Making it a guilt trip.** The review is to learn, not to punish. Write what to change, then close the page.
+
+For a shorter daily version, see the [end-of-day shutdown routine](/guides/end-of-day-shutdown-routine/).
 
 ## Common questions
 
