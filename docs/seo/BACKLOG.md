@@ -60,5 +60,5 @@ Format: `- [ ] <working title> — <main search phrase>`. Done: `- [x] <title> �
 - [x] How to take notes while studying without losing focus — note taking while studying (2026-11-30, note-taking-while-studying)
 - [x] How to deal with an overloaded to-do list: a reset — overwhelmed by too many tasks (2026-12-07, overloaded-to-do-list-reset)
 - [x] End-of-day shutdown routine: a 10-minute way to stop work — end of day shutdown routine (2026-12-14, end-of-day-shutdown-routine)
-- [ ] How to stop working late when you work from home — stop working late
+- [x] How to stop working late when you work from home — stop working late (2026-12-21, how-to-stop-working-late-when-you-work-from-home)
 - [ ] How to start your work day with a morning routine for focus — morning routine for focus

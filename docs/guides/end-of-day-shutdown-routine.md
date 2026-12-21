@@ -2,6 +2,7 @@
 title: End-of-day shutdown routine: a 10-minute way to stop work
 description: An end-of-day shutdown routine is a fixed 10-minute checklist that closes your work day. Here are five steps, a template and a closing cue to copy.
 published: 2026-12-14
+updated: 2026-12-21
 keywords: end of day shutdown routine, shutdown ritual, how to stop thinking about work, end of workday routine, finish work on time
 ---
 
@@ -87,7 +88,7 @@ On a rushed day, do the minimum version: write three lines, "Still open", "First
 
 ## How does a shutdown routine fit into your week?
 
-A daily shutdown covers the next 24 hours; the [weekly review](/guides/weekly-review-in-20-minutes/) covers the next week. Items you gave a later date in step 2 are what you check in the weekly review. If you work from home, a shutdown is also the replacement for the commute: [how to focus while working from home](/guides/how-to-focus-while-working-from-home/) has more ways to give the day a start and an end.
+A daily shutdown covers the next 24 hours; the [weekly review](/guides/weekly-review-in-20-minutes/) covers the next week. Items you gave a later date in step 2 are what you check in the weekly review. If you work from home, a shutdown is also the replacement for the commute: [how to focus while working from home](/guides/how-to-focus-while-working-from-home/) has more ways to give the day a start and an end. If you keep finishing late anyway, see [how to stop working late when you work from home](/guides/how-to-stop-working-late-when-you-work-from-home/).
 
 ## What are common shutdown routine mistakes?
 
