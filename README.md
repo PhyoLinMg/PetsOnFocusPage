@@ -59,9 +59,7 @@ their own. Rules for writing one: `docs/seo/WRITING.md`; topics waiting: `docs/s
 `npm run lint` and the deploy run `scripts/check-guides.mjs` (`npm run check:guides`), so a guide that breaks the rules never ships.
 
 A daily Claude Code routine (claude.ai/code/routines) writes the next backlog topic, runs lint and build, and pushes
-to `main`. Store listings live in `STORE_LINKS` (`lib/site.ts`): Google Play is live (2026-11-26); add the App Store
-URL there when its listing is live, and every download box shows its button instead of "Coming soon".
+to `main`. Store listings live in `STORE_LINKS` (`lib/site.ts`): Google Play is live (2026-11-26) and so is the App
+Store (2026-12-27). Every download box shows each store's official badge, the App Store first (Apple's rule); a store
+without a link shows "Coming soon". `APP_STORE_ID` there feeds Safari's Smart App Banner.
 
-## Later
-
-- App Store id exists → add the Smart App Banner in `app/layout.tsx` (`apple-itunes-app`).

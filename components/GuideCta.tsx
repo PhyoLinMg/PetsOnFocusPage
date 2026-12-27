@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import appIcon from "@/assets/app-icon.webp";
-import { AppleDevicesIcon, ComingSoonChip, GooglePlayBadge } from "@/components/StoreBadges";
+import { AppStoreBadge, AppleDevicesIcon, ComingSoonChip, GooglePlayBadge } from "@/components/StoreBadges";
 import { STORE_LINKS } from "@/lib/site";
 
 // The download box in a guide: once in the middle, once at the end. A store with a STORE_LINKS entry gets its badge.
@@ -20,18 +20,16 @@ export function GuideCta({ variant }: { variant: "middle" | "end" }) {
           {STORE_LINKS.ios ? "Free on Android, iPhone and iPad." : "Free on Android; iPhone and iPad are on the way."}
         </p>
         <p className="guide-cta-actions">
+          {/* App Store first: Apple's badge rules ask for it when other stores' badges are beside it. */}
+          {STORE_LINKS.ios ? (
+            <AppStoreBadge href={STORE_LINKS.ios} />
+          ) : (
+            <ComingSoonChip platform="iPhone and iPad" icon={<AppleDevicesIcon className="soon-chip-icon" />} />
+          )}
           {STORE_LINKS.android ? (
             <GooglePlayBadge href={STORE_LINKS.android} />
           ) : (
             <ComingSoonChip platform="Android" />
-          )}
-          {/* No App Store badge is bundled yet: when STORE_LINKS.ios is set, add Apple's official badge here. */}
-          {STORE_LINKS.ios ? (
-            <a href={STORE_LINKS.ios} className="button" target="_blank" rel="noopener">
-              Download on the App Store
-            </a>
-          ) : (
-            <ComingSoonChip platform="iPhone and iPad" icon={<AppleDevicesIcon className="soon-chip-icon" />} />
           )}
           <Link href="/" className="guide-cta-more">
             See the app →

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DoubleCoins, FiveWeeks, FrozenCalendar } from "@/components/PlusArt";
 import { Reveal } from "@/components/Reveal";
-import { AppleDevicesIcon, ComingSoonChip, GooglePlayBadge } from "@/components/StoreBadges";
+import { AppStoreBadge, AppleDevicesIcon, ComingSoonChip, GooglePlayBadge } from "@/components/StoreBadges";
 import { Devices } from "@/components/room/Devices";
 import { faqs, features } from "@/lib/home-content";
 import { RoomTour } from "@/components/room/RoomTour";
@@ -15,22 +15,20 @@ export const metadata: Metadata = {
   openGraph: openGraphFor({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
 };
 
-// The first note's stores: Google's badge once the Play listing is live, a "Coming soon" chip for a store not out yet.
-// No App Store badge is bundled yet: when STORE_LINKS.ios is set, add Apple's official badge here.
+// The first note's stores: each store's own badge, or a "Coming soon" chip for a store without a STORE_LINKS entry.
 function StoreList() {
   return (
     <ul className="tour-stores" aria-label="Download">
-      <li>
-        {STORE_LINKS.android ? <GooglePlayBadge href={STORE_LINKS.android} /> : <ComingSoonChip platform="Android" />}
-      </li>
+      {/* App Store first: Apple's badge rules ask for it when other stores' badges are beside it. */}
       <li>
         {STORE_LINKS.ios ? (
-          <a href={STORE_LINKS.ios} target="_blank" rel="noopener">
-            Download on the App Store
-          </a>
+          <AppStoreBadge href={STORE_LINKS.ios} />
         ) : (
           <ComingSoonChip platform="iPhone and iPad" icon={<AppleDevicesIcon className="soon-chip-icon" />} />
         )}
+      </li>
+      <li>
+        {STORE_LINKS.android ? <GooglePlayBadge href={STORE_LINKS.android} /> : <ComingSoonChip platform="Android" />}
       </li>
     </ul>
   );
@@ -163,7 +161,7 @@ const jsonLd = {
       author: { "@type": "Person", name: AUTHOR },
       publisher: { "@id": ORG_ID },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      ...(STORE_LINKS.android && { installUrl: STORE_LINKS.android }),
+      installUrl: [STORE_LINKS.ios, STORE_LINKS.android].filter(Boolean),
       sameAs: [STORE_LINKS.android, STORE_LINKS.ios].filter(Boolean),
     },
     // The FAQ below as structured data, word for word. Answers with links (contact) stay out: the text must be plain.

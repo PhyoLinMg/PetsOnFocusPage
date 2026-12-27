@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JetBrains_Mono, Shantell_Sans, Source_Sans_3 } from "next/font/google";
 import appIcon from "@/assets/app-icon.webp";
-import { AUTHOR, CONTACT_EMAIL, HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, OG_IMAGE, SITE_NAME, SITE_URL, openGraphFor } from "@/lib/site";
+import { APP_STORE_ID, AUTHOR, CONTACT_EMAIL, HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, OG_IMAGE, SITE_NAME, SITE_URL, openGraphFor } from "@/lib/site";
 import "./globals.css";
 
 const hand = Shantell_Sans({ subsets: ["latin"], variable: "--font-hand", display: "swap" });
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
     ...(process.env.BING_SITE_VERIFICATION && { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }),
   },
-  // Add the iOS Smart App Banner once the App Store id exists:
-  // other: { "apple-itunes-app": "app-id=<id>" },
+  // Safari's Smart App Banner on iPhone and iPad.
+  itunes: { appId: APP_STORE_ID },
 };
 
 export const viewport: Viewport = { themeColor: "#C0C39F" };
@@ -78,7 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
             </nav>
             <p className="site-footer-legal">
-              © 2026 {AUTHOR}. Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.
+              © 2026 {AUTHOR}. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other
+              countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are
+              trademarks of Google LLC.
             </p>
           </div>
         </footer>

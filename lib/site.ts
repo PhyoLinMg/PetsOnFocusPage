@@ -50,7 +50,12 @@ export const KEYWORDS = [
 // Store pages. A store without a link shows "Coming soon" in every download box.
 export const STORE_LINKS: { android?: string; ios?: string } = {
   android: "https://play.google.com/store/apps/details?id=com.app.petsonfocus",
+  // No country in the path: Apple sends each visitor to their own storefront.
+  ios: "https://apps.apple.com/app/id6850148250",
 };
+
+/** The App Store id, for Safari's Smart App Banner (app/layout.tsx). */
+export const APP_STORE_ID = "6850148250";
 
 /** Absolute URL for a site path, e.g. absoluteUrl("/privacy/"). */
 export function absoluteUrl(path: string): string {

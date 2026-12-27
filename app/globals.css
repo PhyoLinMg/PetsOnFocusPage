@@ -321,7 +321,7 @@ body:has(.tour) section[id] {
   color: var(--ink-2);
 }
 
-/* The stores in the first note: Google's badge, and a "Coming soon" chip of the same height for a store not out yet. */
+/* The stores in the first note: each store's badge, or a "Coming soon" chip of the same height. */
 .tour-stores {
   --store-h: 40px;
   list-style: none;
@@ -330,7 +330,7 @@ body:has(.tour) section[id] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  /* Google asks for clear space around its badge of a quarter of its height. */
+  /* Google and Apple both ask for clear space around their badge of a quarter of its height. */
   gap: 10px 12px;
 }
 
@@ -340,18 +340,18 @@ body:has(.tour) section[id] {
 
 /* ---------- Store badges (components/StoreBadges.tsx) ---------- */
 
-/* Google's badge is shown as supplied: no recolouring, no border of our own, only scaled. */
-.play-badge {
+/* The stores' badges are shown as supplied: no recolouring, no border of our own, only scaled, both to one height. */
+.store-badge {
   display: inline-flex;
   border-radius: 5px;
   transition: translate 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.play-badge:hover {
+.store-badge:hover {
   translate: 0 -2px;
 }
 
-.play-badge-art {
+.store-badge-art {
   display: block;
   width: auto;
   height: var(--store-h, 44px);
@@ -1732,7 +1732,7 @@ body:has(.tour) section[id] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: 12px 20px;
 }
 
 .guide-cta .button {

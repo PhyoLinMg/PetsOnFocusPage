@@ -1,12 +1,23 @@
 import Image from "next/image";
+import appStoreBadge from "@/assets/app-store-badge.svg";
 import playBadge from "@/assets/google-play-badge.png";
 
 // Google's own "Get it on Google Play" badge (play.google.com/intl/en_us/badges), cropped to the badge and otherwise
 // unaltered, as Google's brand rules ask. Opens the listing in a new tab.
 export function GooglePlayBadge({ href, className }: { href: string; className?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener" className={`play-badge ${className ?? ""}`.trim()}>
-      <Image src={playBadge} alt="Get it on Google Play" className="play-badge-art" />
+    <a href={href} target="_blank" rel="noopener" className={`store-badge ${className ?? ""}`.trim()}>
+      <Image src={playBadge} alt="Get it on Google Play" className="store-badge-art" />
+    </a>
+  );
+}
+
+// Apple's own black "Download on the App Store" badge (toolbox.marketingtools.apple.com), unaltered, as Apple's
+// marketing guidelines ask: at least 40px tall, a quarter of its height clear around it. Opens the listing in a new tab.
+export function AppStoreBadge({ href, className }: { href: string; className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={`store-badge ${className ?? ""}`.trim()}>
+      <Image src={appStoreBadge} alt="Download on the App Store" className="store-badge-art" />
     </a>
   );
 }
