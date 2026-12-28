@@ -2,7 +2,7 @@
 title: How to focus while working from home: 9 things that help
 description: Working from home and can't concentrate? Set up one work spot, plan the day, use timed sessions, keep the phone away and end work on time. A practical guide.
 published: 2026-10-26
-updated: 2026-12-21
+updated: 2026-12-28
 keywords: focus working from home, how to focus while working from home, stay focused at home, work from home distractions, home office focus
 ---
 
@@ -81,6 +81,8 @@ Put your hardest work in the part of the day when you feel most alert, and your 
 - **The fridge.** Plan snacks and lunch in your breaks so you aren't grazing between tasks.
 - **Loneliness.** Some people find it easier to work with another person nearby, even in silence, or with a "study with me" style video. [Study with me: how to recreate it on your own](/guides/study-with-me-how-to-recreate-it-on-your-own/) explains the idea.
 - **Feeling stuck at the start.** Do five minutes on the first small step. Starting is usually the hard part.
+
+If you want a fuller start-of-day sequence, see the [morning routine for focus](/guides/morning-routine-for-focus/).
 
 ## Can a focus timer app help at home?
 
