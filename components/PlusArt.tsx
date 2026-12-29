@@ -1,13 +1,16 @@
-import type { SVGProps } from "react";
+import type { CSSProperties, SVGProps } from "react";
 
-// The three Plus perks, drawn as the app draws them (diorama spec, section 27, approved 2026-10-17): flat
-// fills, no outlines, no shadows. They sit on the dark cards of the Plus section. Decorative only: each perk's
+// The Plus comparisons, drawn as the app draws them (diorama spec, section 27, approved 2026-10-17): flat
+// fills, no outlines, no shadows. They sit on the dark ground of the Plus section. Decorative only: each row's
 // words carry the meaning.
 
 /** WallArtInk.FrozenBlue: the wall calendar's ink while a day is frozen. Only ever on the calendar's page. */
 const FROZEN = "#2b4a63";
 const PAGE = "#f7f3e6";
 const INK = "#2c3f29";
+
+const CELL = 28;
+const GAP = 4;
 
 /** The room's coin jar coins. */
 const GOLD = "#e6c352";
@@ -36,26 +39,70 @@ function Snowflake(props: SVGProps<SVGGElement>) {
   );
 }
 
-/** A stack of coins, bottom first, so each coin covers all but the rim of the one below. */
-function Stack({ cx, count }: { cx: number; count: number }) {
+/**
+ * One session's coins, a disc each, piled bottom first so each covers all but the rim of the one below.
+ * Every pile is drawn to the height of ten, so 5 and 10 stand on one line and compare at a glance.
+ */
+export function Coins({ count }: { count: 5 | 10 }) {
   return (
-    <g fill={GOLD} stroke={GOLD_EDGE} strokeWidth="3">
-      {Array.from({ length: count }, (_, i) => (
-        <ellipse key={i} cx={cx} cy={112 - i * 8} rx="25" ry="9" />
-      ))}
-    </g>
+    <svg viewBox="0 0 66 108" aria-hidden="true">
+      <g fill={GOLD} stroke={GOLD_EDGE} strokeWidth="3">
+        {Array.from({ length: count }, (_, i) => (
+          <ellipse key={i} className="vs-coin" style={{ "--i": i } as CSSProperties} cx="33" cy={96 - i * 9} rx="30" ry="10" />
+        ))}
+      </g>
+    </svg>
   );
 }
 
-/** Double coins: 5 coins for a 25-minute session, 10 with Plus. */
-export function DoubleCoins() {
+// Seven days of one streak, oldest first. A number is the streak after that day.
+const DAYS: Record<"free" | "plus", (number | "missed" | "frozen")[]> = {
+  free: [2, 3, 4, 5, 6, "missed", 1],
+  plus: [2, 3, 4, 5, 6, "frozen", 7],
+};
+
+/** The week around a missed day: without Plus the count starts again, with it the day is frozen. */
+export function StreakWeek({ plan }: { plan: "free" | "plus" }) {
   return (
-    <svg viewBox="0 0 180 124" aria-hidden="true">
-      <Stack cx={36} count={5} />
-      <Stack cx={100} count={10} />
-      <text className="plus-art-hand" x="156" y="60" fontSize="34" fontWeight="700" fill="#f2efe0" textAnchor="middle">
-        ×2
-      </text>
+    <svg viewBox="-1 -1 222 30" aria-hidden="true">
+      {DAYS[plan].map((day, i) => {
+        const x = i * (CELL + GAP);
+        return (
+          <g key={i}>
+            {day === "missed" ? (
+              <rect x={x + 1} y="1" width={CELL - 2} height={CELL - 2} rx="5" fill="none" stroke={ON_MUTED} strokeWidth="1.5" strokeDasharray="4 3" />
+            ) : (
+              <rect x={x} width={CELL} height={CELL} rx="6" fill={LEVELS[day === "frozen" ? 0 : 1]} />
+            )}
+            {day === "frozen" && <Snowflake transform={`translate(${x} 0)`} stroke={PAGE} strokeWidth="1.9" />}
+            {typeof day === "number" && (
+              <text className="plus-art-hand" x={x + CELL / 2} y="20" fontSize="16" fontWeight="700" fill={PAGE} textAnchor="middle">
+                {day}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// This week in the free Stats card (screenshot 23): the same seven days as the last row of the five weeks.
+const WEEK = [1, 2, 1, 2, 1, 0, 1];
+
+/** The free "This week" chart. */
+export function WeekChart() {
+  return (
+    <svg viewBox="0 0 224 156" aria-hidden="true">
+      <path d="M2 8 H222 M2 70 H222 M2 132 H222" stroke="#4a4a46" strokeWidth="1.5" strokeDasharray="5 5" />
+      {WEEK.map((level, i) => (
+        <g key={i}>
+          <rect x={6 + i * 32} y={132 - (level * 52 || 5)} width="20" height={level * 52 || 5} rx="5" fill={level ? ACCENT : LEVELS[1]} />
+          <text className="plus-art-mono" x={16 + i * 32} y="152" fontSize="13" fill={ON_MUTED} textAnchor="middle">
+            {"FSSMTWT"[i]}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
@@ -89,8 +136,6 @@ export function FrozenCalendar() {
 // The app's sample month (spec, section 27): 25 of 35 days with focus, yesterday frozen, today last.
 // One row per week, oldest first; 0-3 is the shade, F the frozen day.
 const MONTH = ["0201213", "2121213", "1002102", "0013100", "12121F1"];
-const CELL = 28;
-const GAP = 4;
 
 /** Deeper stats: the "Last 5 weeks" card's calendar, 7 columns by 5 weeks, today ringed. */
 export function FiveWeeks() {

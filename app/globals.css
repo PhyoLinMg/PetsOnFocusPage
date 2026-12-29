@@ -628,6 +628,23 @@ body:has(.tour) section[id] {
   fill: #e5d8b0;
 }
 
+.room-ink-pass .wash {
+  display: none;
+}
+
+/* The flat room's lines, at the app's weight for its size (the tour's are a touch heavier). */
+.deco-scene .room-ink-pass * {
+  stroke-width: 6;
+}
+
+.deco-scene .room-ink-pass .thin {
+  stroke-width: 3.5;
+}
+
+.deco-scene .room-ink-pass .hatch {
+  stroke-width: 3;
+}
+
 .room-fill-pass * {
   stroke: none;
 }
@@ -1300,6 +1317,635 @@ body:has(.tour) section[id] {
   color: var(--ink-2);
 }
 
+/* Make the room yours (components/room/Decorate.tsx) */
+
+.deco {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* A plain dark frame, as around the screens below: the beach wall is the page's own colour. */
+.deco-frame {
+  width: 100%;
+  /* The whole room fits under the sticky header, on a short landscape screen too. */
+  max-width: min(560px, max(220px, calc((100svh - 100px) * 1.038)));
+  margin-inline: auto;
+  padding: 8px;
+  background: #22261f;
+  border-radius: 26px;
+}
+
+.deco-room {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  /* Sideways swipes turn the room (Decorate.tsx); up and down still scroll the page. */
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  aspect-ratio: 1080 / 1040;
+  border-radius: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deco-scene,
+.deco-spots {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* One wall. Only the one on show is in the page, and for a moment the one sliding away. */
+.deco-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.deco-in-left {
+  animation: deco-in-left 300ms var(--ease-out) both;
+}
+
+.deco-in-right {
+  animation: deco-in-right 300ms var(--ease-out) both;
+}
+
+.deco-out-left {
+  animation: deco-out-left 300ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+.deco-out-right {
+  animation: deco-out-right 300ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+/* Named for the way the visitor turns: turning left, the room slides to the right. */
+@keyframes deco-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes deco-out-left {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes deco-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes deco-out-right {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* The app's chevrons, at the height it has them: 25.5% down, just inside the slivers. */
+.deco-turn {
+  position: absolute;
+  top: calc(25.5% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--line);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.deco-turn[hidden] {
+  display: none;
+}
+
+.deco-turn--left {
+  left: max(0px, calc(5% - 22px));
+}
+
+.deco-turn--right {
+  right: max(0px, calc(5% - 22px));
+}
+
+.deco-turn svg {
+  width: 14px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On a small room the button sits against the edge; the chevron stays near it, clear of the window. */
+.deco-turn--left svg {
+  translate: min(0px, calc(5cqw - 22px)) 0;
+}
+
+.deco-turn--right svg {
+  translate: max(0px, calc(22px - 5cqw)) 0;
+}
+
+.deco-turn:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: -3px;
+  border-radius: 999px;
+}
+
+/* Which wall is up, written on the floor. */
+.deco-where {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #f2efe0;
+  pointer-events: none;
+}
+
+.deco-where li {
+  padding: 0 7px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+}
+
+.deco-where li[data-on] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+.deco-hand,
+.deco-label {
+  font-family: var(--font-hand), cursive;
+}
+
+.deco-label {
+  font-size: 32px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #f2efe0;
+}
+
+/* The cat tree's string, on a dark wallpaper. */
+.room-ink-pass .deco-bare {
+  stroke: #f2efe0;
+}
+
+/* The pet's box in scene units, as .room-pet. */
+.deco-pet {
+  position: absolute;
+  left: 29.07%;
+  top: 44.7%;
+  width: 41.85%;
+  height: 43.46%;
+  transform-origin: 50% 100%;
+}
+
+.deco-pet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.deco-pet,
+.deco-spots {
+  pointer-events: none;
+}
+
+.deco-spot {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* One thin dashed line round each thing that can be changed. They fade once a change is made, and still take
+   clicks: the hit box is separate. */
+.deco-hit {
+  fill: none;
+}
+
+.deco-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5px;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.deco-line--floor {
+  stroke: #f2efe0;
+}
+
+.deco-spots[data-faded] .deco-line {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .deco-spots .deco-spot:hover .deco-line {
+    opacity: 1;
+  }
+}
+
+.deco-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: deco-pop 320ms var(--ease-out);
+}
+
+@keyframes deco-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+.deco-paste {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: deco-paste 350ms var(--ease-out);
+}
+
+@keyframes deco-paste {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco-pop,
+  .deco-paste,
+  .deco-layer {
+    animation: none;
+  }
+
+  .deco-line {
+    transition: none;
+  }
+}
+
+/* Fieldsets sit side by side where there is room, so the choices stay about as tall as the room. */
+.deco-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 14px 28px;
+  min-width: 0;
+}
+
+.deco-tabs {
+  display: none;
+}
+
+/* The walls' own groups lie on one another, so the tallest (the front's) sets the height. */
+.deco-stack {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+}
+
+.deco-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 14px 28px;
+  min-width: 0;
+}
+
+.deco-panel[data-off] {
+  visibility: hidden;
+}
+
+.deco-set {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.deco-set legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.deco-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deco-option {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.deco-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A tile as in the app's picker: the picture over its name. */
+.deco-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 86px;
+  min-height: 102px;
+  --pad-y: 6px;
+  --pad-x: 3px;
+  padding: var(--pad-y) var(--pad-x);
+  border: 2px solid rgb(44 63 41 / 0.3);
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.deco-option:hover .deco-card {
+  border-color: var(--ink-2);
+}
+
+.deco-option input:checked + .deco-card {
+  background: var(--paper);
+  border-color: var(--ink);
+  border-width: 3px;
+  /* A pixel less, so the thicker edge moves nothing. */
+  padding: calc(var(--pad-y) - 1px) calc(var(--pad-x) - 1px);
+}
+
+/* The app's tick on the thing in use: chosen is never shown by colour alone. */
+.deco-option input:checked + .deco-card::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23f2efe0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / cover;
+}
+
+.deco-option input:focus-visible + .deco-card,
+.deco[data-keys] .deco-option input:focus + .deco-card {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.deco-thumb {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  background: var(--wall);
+  border-radius: 9px;
+  object-fit: contain;
+}
+
+.deco-tabs button,
+.deco-surprise {
+  min-height: 44px;
+  font: 700 1rem var(--font-body), system-ui, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.deco-surprise {
+  align-self: flex-end;
+  padding: 8px 22px;
+}
+
+.deco-surprise:hover {
+  background: var(--paper);
+}
+
+/* Wide screens: the choices no taller than the room, and "Surprise me" up beside the Wallpaper heading. */
+@media (min-width: 900px) and (min-height: 521px) {
+  .deco-controls {
+    position: relative;
+    row-gap: 10px;
+  }
+
+  .deco-panel {
+    row-gap: 10px;
+  }
+
+  .deco-card {
+    min-height: 80px;
+  }
+
+  .deco-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Only the wallpaper's fieldset is the controls' own child: its heading's line is the button's height. */
+  .deco-controls > .deco-set legend {
+    margin-bottom: 24px;
+  }
+
+  .deco-surprise {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .deco {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(20px, 4vw, 48px);
+  }
+
+  .deco-frame {
+    margin: 0;
+    justify-self: end;
+  }
+}
+
+/* Narrower tiles, so the five wallpapers stay on one row. */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .deco-options {
+    gap: 6px;
+  }
+
+  .deco-card {
+    width: 70px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* A phone held upright: a smaller room over its choices. */
+@media (max-width: 640px) {
+  .deco {
+    gap: 12px;
+  }
+
+  .deco-frame {
+    max-width: max(260px, calc((100svh - 310px) * 1.038));
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .deco-room {
+    border-radius: 16px;
+  }
+}
+
+/* A phone, upright or on its side, shows one category at a time, as the app's sheet does, so room and choices
+   fit on one screen. */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 520px) {
+  .deco-controls {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .deco-tabs {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .deco-tabs button {
+    flex: 1 1 auto;
+    min-width: 44px;
+    padding: 0 4px;
+    font-size: 0.9375rem;
+    border-color: rgb(44 63 41 / 0.3);
+  }
+
+  .deco-tabs button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .deco-set {
+    width: 100%;
+  }
+
+  .deco-panel {
+    gap: 0;
+  }
+
+  .deco-surprise {
+    order: 1;
+  }
+
+  /* With Wallpaper up, the walls' own groups are all away: no empty row, so every tab is the same height. */
+  .deco-stack[data-paper] {
+    display: none;
+  }
+
+  .deco-set:not([data-on]) {
+    display: none;
+  }
+
+  .deco-set legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .deco-options {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 112px));
+    justify-content: center;
+    gap: 6px;
+    /* Room for the tick. */
+    padding-top: 6px;
+  }
+
+  .deco-card {
+    width: 100%;
+    min-height: 96px;
+    --pad-y: 5px;
+    --pad-x: 2px;
+    font-size: 0.8125rem;
+  }
+
+  .deco-thumb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .deco-surprise {
+    align-self: center;
+  }
+}
+
+/* On its side: the room on the left, sized to fit under the header, its choices beside it. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .deco {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .deco-frame {
+    width: calc((100svh - 104px) * 1.038);
+    max-width: 46vw;
+    margin: 0;
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .deco-room {
+    border-radius: 16px;
+  }
+
+  .deco-controls {
+    align-content: center;
+  }
+
+  .deco-options {
+    gap: 4px;
+  }
+
+  .deco-tabs button {
+    font-size: 0.875rem;
+  }
+
+  .deco-card {
+    font-size: 0.75rem;
+  }
+}
+
 /* More in the app */
 
 .features {
@@ -1338,74 +1984,186 @@ body:has(.tour) section[id] {
   color: var(--on-dark-2);
 }
 
-.plus-perks {
+/* Free beside Plus, one row per perk. */
+.vs {
   list-style: none;
   padding: 0;
-  margin: clamp(32px, 5vw, 48px) 0 0;
+  margin: clamp(28px, 4vw, 44px) 0 0;
+}
+
+.vs-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 20px clamp(24px, 4vw, 48px);
+  padding-block: clamp(24px, 3vw, 36px);
+  border-top: 2px solid var(--card);
+}
+
+/* A row's picture sits beside its words. */
+.vs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 20px;
 }
 
-.plus-perk {
+.vs-head-art {
+  flex: none;
+}
+
+.vs-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  margin-bottom: 8px;
+}
+
+.vs-head p {
+  font-size: 1rem;
+  color: var(--on-dark-2);
+}
+
+.vs-head a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.vs-head-art svg {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+
+.vs-sides {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: start;
+  gap: 12px;
+}
+
+.vs-side {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: clamp(28px, 4vw, 44px);
-  background: var(--card);
+  gap: 14px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 2px solid var(--card);
   border-radius: var(--radius);
 }
 
-/* Every drawing is drawn to the same height, so the three titles start on one line. */
-.plus-art {
-  display: flex;
-  align-items: flex-end;
-  height: 132px;
+/* The Plus side is the lit one. */
+.vs-side--plus {
+  background: var(--card);
+  border-color: var(--accent);
 }
 
-.plus-art svg {
+.vs-plan {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border: 1.5px solid var(--on-dark-2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--on-dark-2);
+}
+
+.vs-side--plus .vs-plan {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.vs-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.vs-art > svg {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.vs-coins {
+  position: relative;
+  width: clamp(66px, 9vw, 90px);
+}
+
+.vs-coins svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vs-say {
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--on-dark-2);
+}
+
+.vs-side--plus .vs-say {
+  color: var(--on-floor);
+}
+
+/* The coin counts are that row's headline. */
+.vs-side:has(.vs-coins) .vs-say {
+  font: 700 1.75rem/1.2 var(--font-hand), cursive;
+}
+
+/* Side by side, a row's words stand level with the middle of its cards. */
+@media (min-width: 861px) {
+  .vs-head {
+    align-self: center;
+  }
+}
+
+/* The Plus coins stack up once, as their row arrives (Reveal.tsx). */
+.vs-coin {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 420ms var(--ease-out);
+  transition-delay: calc(200ms + var(--i) * 60ms);
+}
+
+[data-reveal="wait"] .vs-side--plus .vs-coin {
+  opacity: 0;
+  transform: translateY(-16px);
 }
 
 .plus-art-hand {
   font-family: var(--font-hand), cursive;
 }
 
-.plus-perk-title {
-  font-size: 1.35rem;
-  margin-bottom: 8px;
-}
-
-.plus-perk p {
-  font-size: 1rem;
-  color: var(--on-dark-2);
+.plus-art-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 .plus-plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin: clamp(28px, 4vw, 40px) 0 0;
-}
-
-.plus-plans > div {
-  padding-top: 16px;
+  gap: 12px 32px;
+  margin: 0;
+  padding-top: 20px;
   border-top: 2px solid var(--card);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .plus-plans dt {
-  font-family: var(--font-hand), cursive;
+  display: inline;
   font-weight: 700;
-  font-size: 1.15rem;
-  line-height: 1.3;
+}
+
+.plus-plans dt::after {
+  content: ". ";
 }
 
 .plus-plans dd {
-  margin: 4px 0 0;
-  font-size: 1rem;
+  display: inline;
+  margin: 0;
   color: var(--on-dark-2);
 }
 
@@ -1817,24 +2575,10 @@ main:has(> .not-found) {
 
 @media (max-width: 860px) {
   .faq-layout,
-  .plus-perks,
+  .vs-row,
   .plus-plans,
   .card--split {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* One perk per row: the drawing beside its words while there is room for both. */
-@media (min-width: 561px) and (max-width: 860px) {
-  .plus-perk {
-    flex-direction: row;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .plus-art {
-    flex: 0 0 200px;
-    justify-content: center;
   }
 }
 
@@ -1857,12 +2601,89 @@ main:has(> .not-found) {
   }
 }
 
-@media (max-width: 559px) {
-  /* The home page's header keeps to the wordmark, so the room keeps its height. */
+/* Phones: each comparison on about half a screen. */
+@media (max-width: 640px) {
+  #plus {
+    padding-block: 48px 56px;
+  }
+
+  .vs {
+    margin-top: 24px;
+  }
+
+  .vs-row {
+    gap: 12px;
+    padding-block: 18px;
+  }
+
+  .vs-title {
+    margin-bottom: 4px;
+  }
+
+  .vs-head {
+    gap: 14px;
+  }
+
+  .vs-head p {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .vs-head-art svg {
+    width: 74px;
+  }
+
+  .vs-sides {
+    gap: 8px;
+  }
+
+  .vs-side {
+    position: relative;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .vs-coins {
+    width: 44px;
+  }
+
+  .vs-art > svg {
+    max-width: 150px;
+  }
+
+  .vs-say {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .vs-side:has(.vs-coins) .vs-say {
+    font-size: 1.375rem;
+  }
+
+  .plus-plans {
+    gap: 6px;
+    padding-top: 16px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* The home page's header keeps to the wordmark until the links fit beside it: the room keeps its height, and
+   in-page links land below a one-line header. */
+@media (max-width: 639px) {
   body:has(.tour) .site-nav {
     display: none;
   }
+}
 
+@media (max-width: 359px) {
+  .site-nav {
+    column-gap: 12px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 559px) {
   .site-footer-credit {
     flex-basis: 100%;
   }

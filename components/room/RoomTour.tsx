@@ -29,18 +29,16 @@ const STOPS: { wall: 0 | 1 | 2; pose: Pose; v: Band; zoom?: { x: number; v: Band
 ];
 
 // Scroll length (in screen heights x 100) of each move between stops, and the part of it the move eases
-// over; the rest holds still. The session is short so the timer runs out quickly; the turn is long so it
-// plays out slowly (owner, 2026-10-15).
-const SEGS = [
-  { len: 70, ease: [0.3, 0.7] }, // start a session
-  { len: 70, ease: [0.3, 0.7] }, // the session ends, a gift
-  { len: 220, ease: [0.08, 0.92] }, // turn to the left wall
-  { len: 90, ease: [0.3, 0.7] }, // close in on the gift box
+// over; the rest holds still. The two moves of the session add up to 70, so one good scroll passes the timer
+// (owner, 2026-12-28); the turn is long so it plays out slowly (owner, 2026-10-15). A phone's swipe moves the
+// page about as far as the thumb travels, so its later moves are half as long (owner, 2026-10-17).
+type Layout = "narrow" | "wide";
+const SEGS: { len: Record<Layout, number>; ease: [number, number] }[] = [
+  { len: { narrow: 35, wide: 25 }, ease: [0.3, 0.7] }, // start a session
+  { len: { narrow: 35, wide: 45 }, ease: [0.3, 0.7] }, // the session ends, a gift
+  { len: { narrow: 110, wide: 220 }, ease: [0.08, 0.92] }, // turn to the left wall
+  { len: { narrow: 45, wide: 90 }, ease: [0.3, 0.7] }, // close in on the gift box
 ];
-
-/** Scales every SEGS length. A phone's swipe moves the page about as far as the thumb travels, so the
- *  full-length tour took too many swipes there (owner, 2026-10-17); wide screens keep the full length. */
-const PACE = { narrow: 0.5, wide: 1 };
 
 /** Touch devices (phones, tablets) lay the room out at the size it is shown (--u, see globals.css), so the
  *  browser paints about one screen's worth of it. Laid out larger, Android Chrome left part of the floor
@@ -61,9 +59,9 @@ const smooth = (a: number, b: number, v: number) => {
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
 /** Scroll in screen heights x 100 to a stop position, 0 .. STOPS.length - 1. */
-function stopAt(units: number, pace: number) {
+function stopAt(units: number, layout: Layout) {
   for (let i = 0; i < SEGS.length; i++) {
-    const len = SEGS[i].len * pace;
+    const len = SEGS[i].len[layout];
     if (units <= len) return i + Math.max(0, units) / len;
     units -= len;
   }
@@ -71,7 +69,7 @@ function stopAt(units: number, pace: number) {
 }
 
 /** Scroll offset (screen heights x 100) of a stop, where its hold is centred. */
-const unitsTo = (stop: number, pace: number) => SEGS.slice(0, stop).reduce((n, g) => n + g.len * pace, 0);
+const unitsTo = (stop: number, layout: Layout) => SEGS.slice(0, stop).reduce((n, g) => n + g.len[layout], 0);
 
 export function RoomTour({ notes }: { notes: { anchor?: string; content: ReactNode }[] }) {
   const tourRef = useRef<HTMLDivElement>(null);
@@ -107,7 +105,6 @@ export function RoomTour({ notes }: { notes: { anchor?: string; content: ReactNo
       W: 966,
       shift: 0,
       spread: 1,
-      pace: 1,
       z: 1,
       trackTop: 0,
     };
@@ -148,11 +145,11 @@ export function RoomTour({ notes }: { notes: { anchor?: string; content: ReactNo
       walls[2].style.transform = `translate3d(${half}px, 0, 0) rotateY(-90deg)`;
 
       // Lengths in px, from the stage's own height, so a phone's sliding toolbar never shifts the tour.
-      const pace = PACE[isWide ? "wide" : "narrow"];
-      track.style.height = `${(unitsTo(SEGS.length, pace) / 100) * screen + screen}px`;
-      for (const a of anchors) a.style.top = `${(unitsTo(Number(a.dataset.stop), pace) / 100) * screen}px`;
+      const key = isWide ? "wide" : "narrow";
+      track.style.height = `${(unitsTo(SEGS.length, key) / 100) * screen + screen}px`;
+      for (const a of anchors) a.style.top = `${(unitsTo(Number(a.dataset.stop), key) / 100) * screen}px`;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      L = { isWide, screen, rect, W, shift, spread, pace, z, trackTop };
+      L = { isWide, screen, rect, W, shift, spread, z, trackTop };
     }
 
     function cameraFor(i: number, scale: number, cx: number, cy: number) {
@@ -177,7 +174,7 @@ export function RoomTour({ notes }: { notes: { anchor?: string; content: ReactNo
       const at = /^#at=([\d.]+)$/.exec(location.hash);
       const raw = at
         ? clamp(parseFloat(at[1]), 0, STOPS.length - 1)
-        : stopAt(((window.scrollY - L.trackTop) / L.screen) * 100, L.pace);
+        : stopAt(((window.scrollY - L.trackTop) / L.screen) * 100, L.isWide ? "wide" : "narrow");
       const k = Math.min(STOPS.length - 2, Math.floor(raw));
       const seg = SEGS[k];
       const t = reduce.matches ? (raw - k < 0.5 ? 0 : 1) : smooth(seg.ease[0], seg.ease[1], raw - k);

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DoubleCoins, FiveWeeks, FrozenCalendar } from "@/components/PlusArt";
+import { Coins, FiveWeeks, FrozenCalendar, StreakWeek, WeekChart } from "@/components/PlusArt";
 import { Reveal } from "@/components/Reveal";
 import { AppStoreBadge, AppleDevicesIcon, ComingSoonChip, GooglePlayBadge } from "@/components/StoreBadges";
+import { Decorate } from "@/components/room/Decorate";
 import { Devices } from "@/components/room/Devices";
 import { faqs, features } from "@/lib/home-content";
 import { RoomTour } from "@/components/room/RoomTour";
@@ -97,23 +98,50 @@ const tourNotes: { anchor?: string; content: React.ReactNode }[] = [
   },
 ];
 
-// Pets on Focus Plus. Titles are the app's own benefit lines (PlusPerks.benefitLines); facts from the Plus perks
-// spec (2026-10-17). No prices, no trial, nothing free moved behind Plus.
-const plusPerks: { title: string; body: string; art: React.ReactNode }[] = [
+// Pets on Focus Plus, each perk beside what the free app does. Titles are the app's own benefit lines
+// (PlusPerks.benefitLines); facts from the Plus perks spec (2026-10-17). No prices, no trial, nothing free moved
+// behind Plus. `art` is the row's own picture, beside its words.
+type Side = { art: React.ReactNode; say: string };
+const plusRows: { title: string; body?: React.ReactNode; art?: React.ReactNode; free: Side; plus: Side }[] = [
   {
     title: "Double coins from every finished session",
-    body: "Pomodoro work cycles too. A 25-minute session pays 10 coins for the room instead of 5.",
-    art: <DoubleCoins />,
+    body: (
+      <>
+        One 25-minute session. Pomodoro work cycles count too, and the coins go to <a href="#decorate">your room</a>.
+      </>
+    ),
+    free: {
+      art: (
+        <div className="vs-coins">
+          <Coins count={5} />
+        </div>
+      ),
+      say: "5 coins",
+    },
+    plus: {
+      art: (
+        <div className="vs-coins">
+          <Coins count={10} />
+        </div>
+      ),
+      say: "10 coins",
+    },
   },
   {
     title: "Miss a day a week, keep your streak",
-    body: "A day off that doesn’t cost you your streak, once in any seven days. Finish a session the next day and Plus covers it.",
+    body: "One missed day in any seven is covered when you finish a session the next day. The frozen day isn’t counted.",
     art: <FrozenCalendar />,
+    free: { art: <StreakWeek plan="free" />, say: "After a missed day, the streak starts again at 1." },
+    plus: { art: <StreakWeek plan="plus" />, say: "A day off that doesn’t cost you your streak." },
   },
   {
     title: "Five-week calendar and best hours in Stats",
-    body: "The last 35 days, shaded by how long you focused, and the two hours when most of your focus starts.",
-    art: <FiveWeeks />,
+    body: "Free shows this week. Plus adds the last five weeks and your best hours.",
+    free: { art: <WeekChart />, say: "This week’s chart, your streak and your average." },
+    plus: {
+      art: <FiveWeeks />,
+      say: "The last 35 days, and the two hours when most focus starts.",
+    },
   },
 ];
 
@@ -182,6 +210,19 @@ export default function Home() {
 
       <RoomTour notes={tourNotes} />
 
+      <section id="decorate" className="section" aria-labelledby="decorate-title">
+        <div className="container">
+          <h2 id="decorate-title" className="section-title" data-reveal>
+            Make the room yours.
+          </h2>
+          <p className="section-lede" data-reveal>
+            Finish a session, earn coins and spend them on the room. Decorating is part of the free app.{" "}
+            <a href="#plus">Plus</a> only fills the coin jar faster. Swipe or use the arrows to turn the room, and tap anything with a dashed line.
+          </p>
+          <Decorate />
+        </div>
+      </section>
+
       <section id="screens" className="section" aria-labelledby="screens-title">
         <div className="container">
           <h2 id="screens-title" className="section-title" data-reveal>
@@ -222,14 +263,25 @@ export default function Home() {
             <h2 className="section-title">Pets on Focus Plus</h2>
             <p className="plus-lede">The free app is the whole app. Plus is for anyone who’d like a little more.</p>
           </div>
-          <ul className="plus-perks">
-            {plusPerks.map((p) => (
-              <li key={p.title} className="plus-perk" data-reveal>
-                <div className="plus-art">{p.art}</div>
-                <div>
-                  <h3 className="plus-perk-title">{p.title}</h3>
-                  <p>{p.body}</p>
+          <ul className="vs">
+            {plusRows.map((r) => (
+              <li key={r.title} className="vs-row" data-reveal>
+                <div className="vs-head">
+                  <div>
+                    <h3 className="vs-title">{r.title}</h3>
+                    {r.body && <p>{r.body}</p>}
+                  </div>
+                  {r.art && <div className="vs-head-art">{r.art}</div>}
                 </div>
+                <ul className="vs-sides">
+                  {(["free", "plus"] as const).map((plan) => (
+                    <li key={plan} className={`vs-side vs-side--${plan}`}>
+                      <span className="vs-plan">{plan === "free" ? "Free" : "Plus"}</span>
+                      <div className="vs-art">{r[plan].art}</div>
+                      <p className="vs-say">{r[plan].say}</p>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>

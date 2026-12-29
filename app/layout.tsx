@@ -59,7 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav aria-label="Main" className="site-nav">
               <Link href="/#how-it-works">How it works</Link>
+              <Link href="/#decorate">Decorate</Link>
               <Link href="/#features">Features</Link>
+              <Link href="/#plus">Plus</Link>
               <Link href="/#faq">FAQ</Link>
             </nav>
           </div>
