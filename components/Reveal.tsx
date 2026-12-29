@@ -17,14 +17,18 @@ export function Reveal() {
         if (!entries.some((e) => e.isIntersecting)) return;
         // Everything now in view or already scrolled past shows, so a fast jump never
         // leaves a block hidden above the screen. Blocks that arrive together follow
-        // one another, in page order.
-        blocks
-          .filter((el) => el.dataset.reveal === "wait" && el.getBoundingClientRect().top < window.innerHeight * 0.9)
-          .forEach((el, k) => {
-            el.style.transitionDelay = `${k * 90}ms`;
-            el.dataset.reveal = "in";
-            io.unobserve(el);
-          });
+        // one another, in page order; those above the screen take no turn, or a jump
+        // down the page (a menu link) would wait on every block it passed.
+        const due = blocks
+          .filter((el) => el.dataset.reveal === "wait")
+          .map((el) => ({ el, box: el.getBoundingClientRect() }))
+          .filter(({ box }) => box.top < window.innerHeight * 0.9);
+        let turn = 0;
+        for (const { el, box } of due) {
+          el.style.transitionDelay = box.bottom > 0 ? `${turn++ * 90}ms` : "0ms";
+          el.dataset.reveal = "in";
+          io.unobserve(el);
+        }
       },
       { rootMargin: "0px 0px -10% 0px" },
     );
